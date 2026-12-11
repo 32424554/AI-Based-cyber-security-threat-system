@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelAI | Threat Detection Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <h1 class="logo">Sentinel<span>AI</span></h1>
+  <nav>
+    <button class="nav active" data-view="dash">Dashboard</button>
+    <button class="nav" data-view="alerts">Alerts</button>
+    <button class="nav" data-view="analyze">Login checker</button>
+    <button class="nav" data-view="reports">Reports</button>
+  </nav>
+  <div class="live"><i></i> Watching logins</div>
+</aside>
+
+<main>
+  <header class="top">
+    <h2 id="title">Security dashboard</h2>
+    <div class="actions">
+      <button id="simNormal" class="btn">Add normal logins</button>
+      <button id="simAttack" class="btn danger">Run attack drill</button>
+      <button id="reset" class="btn ghost">Clear data</button>
+    </div>
+  </header>
+
+  <section id="view-dash" class="view active">
+    <div class="cards">
+      <div class="card"><p>Logins monitored</p><h3 id="sEvents">0</h3></div>
+      <div class="card"><p>Open alerts</p><h3 id="sAlerts">0</h3></div>
+      <div class="card"><p>Average risk</p><h3 id="sRisk">0</h3></div>
+      <div class="card"><p>Blocked IPs</p><h3 id="sBlocked">0</h3></div>
+    </div>
+    <div class="grid">
+      <div class="panel wide">
+        <div class="phead"><h3>Risk of the last 30 logins</h3><span id="level" class="pill low">Low</span></div>
+        <canvas id="chart"></canvas>
+      </div>
+      <div class="panel"><h3>Attack types</h3><div id="types"></div></div>
+      <div class="panel wide"><h3>Recent logins</h3><div id="feed" class="scroll"></div></div>
+      <div class="panel"><h3>Riskiest accounts</h3><div id="users"></div></div>
+    </div>
+  </section>
+
+  <section id="view-alerts" class="view">
+    <div class="panel">
+      <div class="phead">
+        <h3>All alerts</h3>
+        <select id="filter">
+          <option value="all">All levels</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+        </select>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Time</th><th>Account</th><th>IP</th><th>Country</th><th>Type</th><th>Risk</th><th>Status</th><th></th></tr></thead>
+          <tbody id="alertRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-analyze" class="view">
+    <div class="panel narrow">
+      <h3>Check a login</h3>
+      <p class="hint">Enter the details of a login and see how the detector scores it. Nothing here is saved.</p>
+      <div class="form">
+        <label>Account<select id="fUser"></select></label>
+        <label>Country<select id="fCountry"></select></label>
+        <label>Device<select id="fDevice"></select></label>
+        <label>Hour of day (0 to 23)<input id="fHour" type="number" min="0" max="23" value="3"></label>
+        <label>Failed attempts<input id="fFailed" type="number" min="0" max="20" value="0"></label>
+        <label>IP address<input id="fIp" type="text" value="45.12.77.9"></label>
+      </div>
+      <button id="check" class="btn primary">Score this login</button>
+      <div id="result" class="result"></div>
+    </div>
+  </section>
+
+  <section id="view-reports" class="view">
+    <div class="panel">
+      <div class="phead">
+        <h3>Security reports</h3>
+        <div class="actions">
+          <button id="genReport" class="btn primary">Generate report</button>
+          <button id="dlReport" class="btn">Download</button>
+          <button id="printReport" class="btn">Print</button>
+        </div>
+      </div>
+      <pre id="preview" class="preview">Press Generate report to build a summary from the current data.</pre>
+    </div>
+    <div class="panel">
+      <h3>Saved reports</h3>
+      <div id="saved"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
